@@ -1,0 +1,106 @@
+{
+  "template": "winners",
+  "eyebrow": "Final Score Squares",
+  "title": "Today's Winners",
+  "date_lines": [
+    "Sunday",
+    "Nov 15, 2026"
+  ],
+  "footnote": "Last digit of each team's final score",
+  "cta": {
+    "ask": "Raise money with squares",
+    "url": "SuperBowlPoolSite.com"
+  },
+  "only_in": {
+    "cta": [
+      "9x16",
+      "2x3"
+    ]
+  },
+  "games": [
+    {
+      "label": "Final \u00b7 Munich",
+      "away": "Patriots",
+      "away_score": 10,
+      "home": "Lions",
+      "home_score": 35
+    },
+    {
+      "label": "Final",
+      "away": "Chiefs",
+      "away_score": 35,
+      "home": "Falcons",
+      "home_score": 13
+    },
+    {
+      "label": "Final",
+      "away": "Texans",
+      "away_score": 24,
+      "home": "Browns",
+      "home_score": 27
+    },
+    {
+      "label": "Final",
+      "away": "Vikings",
+      "away_score": 30,
+      "home": "Packers",
+      "home_score": 10
+    },
+    {
+      "label": "Final",
+      "away": "Jaguars",
+      "away_score": 40,
+      "home": "Titans",
+      "home_score": 23
+    },
+    {
+      "label": "Final",
+      "away": "Dolphins",
+      "away_score": 22,
+      "home": "Colts",
+      "home_score": 24
+    },
+    {
+      "label": "Final",
+      "away": "Panthers",
+      "away_score": 20,
+      "home": "Saints",
+      "home_score": 17
+    },
+    {
+      "label": "Final",
+      "away": "Bills",
+      "away_score": 31,
+      "home": "Jets",
+      "home_score": 12
+    },
+    {
+      "label": "Final",
+      "away": "Seahawks",
+      "away_score": 21,
+      "home": "Raiders",
+      "home_score": 13
+    },
+    {
+      "label": "Final",
+      "away": "Rams",
+      "away_score": 34,
+      "home": "Cardinals",
+      "home_score": 6
+    },
+    {
+      "label": "Final",
+      "away": "49ers",
+      "away_score": 46,
+      "home": "Cowboys",
+      "home_score": 40
+    },
+    {
+      "label": "Final",
+      "away": "Steelers",
+      "away_score": 18,
+      "home": "Bengals",
+      "home_score": 38
+    }
+  ]
+}
