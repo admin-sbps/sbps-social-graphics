@@ -1,0 +1,52 @@
+{
+  "template": "winners",
+  "eyebrow": "Final Score Squares",
+  "title": "Thanksgiving Winners",
+  "date_lines": [
+    "Wed and Thu",
+    "Nov 25 to 26"
+  ],
+  "footnote": "Last digit of each team's final score",
+  "cta": {
+    "ask": "Black Friday board: Broncos at Steelers, 3 PM",
+    "url": "SuperBowlPoolSite.com/thx"
+  },
+  "only_in": {
+    "cta": [
+      "4x5",
+      "9x16",
+      "2x3"
+    ]
+  },
+  "games": [
+    {
+      "label": "Final · Wed",
+      "away": "Packers",
+      "away_score": 13,
+      "home": "Rams",
+      "home_score": 26
+    },
+    {
+      "label": "Final · Thu",
+      "away": "Bears",
+      "away_score": 39,
+      "home": "Lions",
+      "home_score": 35
+    },
+    {
+      "label": "Final · Thu",
+      "away": "Eagles",
+      "away_score": 39,
+      "home": "Cowboys",
+      "home_score": 38
+    },
+    {
+      "label": "Final · Thu",
+      "away": "Chiefs",
+      "away_score": 10,
+      "home": "Bills",
+      "home_score": 13
+    }
+  ],
+  "theme": "harvest"
+}
