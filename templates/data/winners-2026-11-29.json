@@ -1,0 +1,92 @@
+{
+  "template": "winners",
+  "eyebrow": "Final Score Squares",
+  "title": "Today's Winners",
+  "date_lines": [
+    "Sunday",
+    "Nov 29, 2026"
+  ],
+  "footnote": "Last digit of each team's final score",
+  "cta": {
+    "ask": "Raise money with squares",
+    "url": "SuperBowlPoolSite.com"
+  },
+  "only_in": {
+    "cta": [
+      "9x16",
+      "2x3"
+    ]
+  },
+  "games": [
+    {
+      "label": "Final",
+      "away": "Saints",
+      "away_score": 9,
+      "home": "Bengals",
+      "home_score": 19
+    },
+    {
+      "label": "Final",
+      "away": "Giants",
+      "away_score": 34,
+      "home": "Colts",
+      "home_score": 30
+    },
+    {
+      "label": "Final",
+      "away": "Jets",
+      "away_score": 23,
+      "home": "Dolphins",
+      "home_score": 12
+    },
+    {
+      "label": "Final",
+      "away": "Falcons",
+      "away_score": 14,
+      "home": "Vikings",
+      "home_score": 28
+    },
+    {
+      "label": "Final",
+      "away": "Titans",
+      "away_score": 20,
+      "home": "Jaguars",
+      "home_score": 37
+    },
+    {
+      "label": "Final · OT",
+      "away": "Ravens",
+      "away_score": 23,
+      "home": "Texans",
+      "home_score": 26
+    },
+    {
+      "label": "Final",
+      "away": "Patriots",
+      "away_score": 35,
+      "home": "Chargers",
+      "home_score": 10
+    },
+    {
+      "label": "Final",
+      "away": "Commanders",
+      "away_score": 27,
+      "home": "Cardinals",
+      "home_score": 17
+    },
+    {
+      "label": "Final",
+      "away": "Seahawks",
+      "away_score": 17,
+      "home": "49ers",
+      "home_score": 20
+    },
+    {
+      "label": "Final",
+      "away": "Raiders",
+      "away_score": 16,
+      "home": "Browns",
+      "home_score": 13
+    }
+  ]
+}
