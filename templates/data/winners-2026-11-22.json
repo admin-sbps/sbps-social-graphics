@@ -1,0 +1,99 @@
+{
+  "template": "winners",
+  "eyebrow": "Final Score Squares",
+  "title": "Today's Winners",
+  "date_lines": [
+    "Sunday",
+    "Nov 22, 2026"
+  ],
+  "footnote": "Last digit of each team's final score",
+  "cta": {
+    "ask": "Raise money with squares",
+    "url": "SuperBowlPoolSite.com"
+  },
+  "only_in": {
+    "cta": [
+      "9x16",
+      "2x3"
+    ]
+  },
+  "games": [
+    {
+      "label": "Final",
+      "away": "Dolphins",
+      "away_score": 9,
+      "home": "Bills",
+      "home_score": 26
+    },
+    {
+      "label": "Final",
+      "away": "Saints",
+      "away_score": 13,
+      "home": "Bears",
+      "home_score": 21
+    },
+    {
+      "label": "Final",
+      "away": "Titans",
+      "away_score": 30,
+      "home": "Cowboys",
+      "home_score": 51
+    },
+    {
+      "label": "Final",
+      "away": "Buccaneers",
+      "away_score": 21,
+      "home": "Lions",
+      "home_score": 31
+    },
+    {
+      "label": "Final",
+      "away": "Cardinals",
+      "away_score": 7,
+      "home": "Chiefs",
+      "home_score": 34
+    },
+    {
+      "label": "Final",
+      "away": "Steelers",
+      "away_score": 16,
+      "home": "Eagles",
+      "home_score": 19
+    },
+    {
+      "label": "Final",
+      "away": "Ravens",
+      "away_score": 33,
+      "home": "Panthers",
+      "home_score": 35
+    },
+    {
+      "label": "Final",
+      "away": "Jets",
+      "away_score": 27,
+      "home": "Chargers",
+      "home_score": 24
+    },
+    {
+      "label": "Final",
+      "away": "Raiders",
+      "away_score": 24,
+      "home": "Broncos",
+      "home_score": 38
+    },
+    {
+      "label": "Final",
+      "away": "Jaguars",
+      "away_score": 18,
+      "home": "Giants",
+      "home_score": 23
+    },
+    {
+      "label": "Final · Mexico City",
+      "away": "Vikings",
+      "away_score": 10,
+      "home": "49ers",
+      "home_score": 35
+    }
+  ]
+}
