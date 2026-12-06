@@ -271,7 +271,63 @@ def cta_card(fmt, d):
     return page(fmt, body, css)
 
 
-KINDS = {"quote": quote_card, "form": form_card, "program": program_list, "cover": program_cover, "cta": cta_card}
+# ------------------------------------------------------------ game night matchup
+MATCH_THEMES = {
+    "paper": dict(bg="#f5f0e6", fg="#17171f", acc="#4f46e5", sub="#5b5866", cell="#e6dfd0", hit="#22c55e", lab="#17171f", band="#17171f", bandfg="#f5f0e6"),
+    "forest": dict(bg="#0f3d24", fg="#f5f0e6", acc="#22c55e", sub="#a7d7b8", cell="#18502f", hit="#f59e0b", lab="#f5f0e6", band="#f5f0e6", bandfg="#0f3d24"),
+}
+
+
+def matchup_card(fmt, d):
+    t = MATCH_THEMES[d.get("theme", "paper")]
+    css = f"""
+.page{{background:{t['bg']};color:{t['fg']};padding:8rem 8rem 6.5rem}}
+.f9x16{{padding:20rem 8rem 28rem}}
+.eyebrow{{color:{t['acc']}}}
+.t{{font-family:'DM Serif Display';font-size:12rem;line-height:.95;margin-top:2.6rem;letter-spacing:-.01em}}
+.t i{{font-style:normal;color:{t['acc']};font-size:.62em;padding:0 .25em}}
+.chips{{display:flex;gap:1.4rem;margin-top:3.4rem;flex-wrap:wrap}}
+.chips span{{border:2px solid {t['fg']};border-radius:99px;padding:1rem 2.4rem;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:2.7rem}}
+.chips span:first-child{{background:{t['band']};color:{t['bandfg']};border-color:{t['band']}}}
+.bwrap{{margin-top:4.5rem;display:grid;grid-template-columns:5rem 1fr;grid-template-rows:5rem 1fr;width:62rem}}
+.top{{grid-column:2;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:3rem;color:{t['lab']}}}
+.side{{grid-row:2;display:flex;align-items:center;justify-content:center}}
+.side span{{transform:rotate(-90deg);white-space:nowrap;font-family:'Barlow Condensed';font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:3rem;color:{t['lab']}}}
+.grid{{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(10,1fr);gap:.6rem;aspect-ratio:1}}
+.grid div{{background:{t['cell']};border-radius:.5rem}}
+.grid div.h{{background:{t['hit']}}}
+.row2{{display:flex;gap:6rem;align-items:flex-end}}
+.side-copy{{flex:1;padding-bottom:1rem}}
+.side-copy .n{{font-family:'Barlow Condensed';font-weight:800;font-size:11rem;line-height:.85;color:{t['acc']}}}
+.side-copy p{{font-size:3.2rem;font-weight:500;line-height:1.3;margin-top:1.6rem;color:{t['sub']}}}
+.hook{{font-size:3.6rem;font-weight:600;line-height:1.3;margin-top:5rem}}
+.foot{{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}}
+.foot .fine{{margin-top:.6rem}}
+.land{{flex-direction:row;gap:7rem;padding:7rem 8rem}}
+.land .colA{{flex:1;display:flex;flex-direction:column}}
+.land .t{{font-size:10rem}}
+.land .bwrap{{margin-top:0;width:66rem;align-self:center}}
+.land .hook{{font-size:3.2rem;margin-top:4rem}}
+.port .t i{{padding:0 .2em 0 0}}
+.f4x5 .bwrap{{width:54rem}}.f4x5 .hook{{margin-top:3.6rem}}
+.f2x3 .t{{font-size:13rem}}.f2x3 .bwrap{{width:70rem}}.f2x3 .hook{{font-size:3.8rem}}
+"""
+    hits = set(d.get("filled", [3, 14, 27, 31, 46, 52, 58, 63, 70, 85, 89, 94]))
+    cells = "".join(f'<div class="{"h" if i in hits else ""}"></div>' for i in range(100))
+    board = f"""<div class="bwrap"><div class="top">{E(d['home'])}</div><div class="side"><span>{E(d['away'])}</span></div>
+<div class="grid">{cells}</div></div>"""
+    title = f"""<div class="eyebrow">{E(d['eyebrow'])}</div><div class="t">{E(d['away'])}{'' if fmt == '16x9' else '<br>'}<i>at</i>{E(d['home'])}</div>
+<div class="chips">{''.join(f'<span>{E(c)}</span>' for c in d['facts'])}</div>"""
+    foot = f"""<div class="foot"><div><div class="url">{E(d.get('url_label', 'SuperBowlPoolSite.com'))}</div>
+<div class="fine">Free to create. We never touch the money.</div></div></div>"""
+    if fmt == "16x9":
+        body = f"""<div class="colA">{title}<div class="hook">{E(d['hook'])}</div><div style="margin-top:auto">{foot}</div></div>{board}"""
+    else:
+        body = f"""{title}{board}<div class="hook">{E(d['hook'])}</div>{foot}"""
+    return page(fmt, body, css)
+
+
+KINDS = {"quote": quote_card, "form": form_card, "program": program_list, "cover": program_cover, "cta": cta_card, "matchup": matchup_card}
 
 
 def main():

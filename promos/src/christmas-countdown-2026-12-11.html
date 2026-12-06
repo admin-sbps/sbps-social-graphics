@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:"Barlow";font-weight:500;src:url(../../templates/fonts/Barlow-500.ttf)}
+  @font-face{font-family:"Barlow";font-weight:600;src:url(../../templates/fonts/Barlow-600.ttf)}
+  @font-face{font-family:"Barlow";font-weight:700;src:url(../../templates/fonts/Barlow-700.ttf)}
+  @font-face{font-family:"BC";font-weight:700;src:url(../../templates/fonts/BarlowCondensed-700.ttf)}
+  @font-face{font-family:"BC";font-weight:800;src:url(../../templates/fonts/BarlowCondensed-800.ttf)}
+  :root{--purple:#6366f1;--green:#22c55e;--green-ink:#06210f;--red:#e23b3b;--bg:#0c0d1a;--card:#171936;--line:#2a2d5c;--muted:#b3b6d6;--snow:#fffdf7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:var(--w);height:var(--h);overflow:hidden;background:var(--bg)}
+  body{font-family:"Barlow",sans-serif;color:#fff;position:relative;
+    background:radial-gradient(900px 620px at 85% 8%, rgba(99,102,241,.35), transparent 70%),
+               radial-gradient(800px 600px at 0% 100%, rgba(34,197,94,.16), transparent 70%), var(--bg)}
+  .wrap{position:absolute;inset:0;padding:56px 64px 44px;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:18px}
+  .top img{width:52px;height:auto}
+  .brand{font-family:"BC";font-weight:700;font-size:34px;letter-spacing:.02em}
+  .brand span{color:var(--green)}
+  .hero{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:34px}
+  .pill{display:inline-block;background:var(--red);color:#fff;font-family:"BC";font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase;padding:8px 20px;border-radius:10px}
+  h1{font-family:"BC";font-weight:800;text-transform:uppercase;line-height:.88;font-size:112px;letter-spacing:-.01em;margin-top:22px}
+  h1 em{font-style:normal;color:var(--green)}
+  .sub{font-size:31px;font-weight:600;line-height:1.25;color:#e6e7f7;margin-top:20px;max-width:560px}
+  .sub b{color:#fff}
+  /* gift board */
+  .gift{position:relative;flex:none;width:310px;height:310px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px;background:var(--line);border-radius:18px;transform:rotate(4deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .gift div{background:var(--card);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:"BC";font-weight:700;font-size:26px;color:var(--muted)}
+  .gift .n{background:#24275a;color:#fff}
+  .gift .win{background:var(--green);color:var(--green-ink)}
+  .gift .rv{position:absolute;left:50%;top:0;bottom:0;width:38px;margin-left:-19px;background:var(--red);border-radius:0}
+  .gift .rh{position:absolute;top:50%;left:0;right:0;height:38px;margin-top:-19px;background:var(--red)}
+  .gift .bow{position:absolute;left:50%;top:-34px;margin-left:-60px;width:120px;height:60px}
+  .gift .bow i{position:absolute;top:0;width:58px;height:52px;border:12px solid var(--red);border-radius:50% 50% 50% 50%}
+  .gift .bow i:first-child{left:0;transform:rotate(-22deg)}
+  .gift .bow i:last-child{right:0;transform:rotate(22deg)}
+  .card{margin-top:auto;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 32px}
+  .card h2{font-family:"BC";font-weight:800;font-size:34px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);filter:brightness(1.35)}
+  .day{font-family:"BC";font-weight:800;font-size:25px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:10px 0 2px}
+  .g{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+  .g:last-child{border-bottom:0}
+  .g .t{font-family:"BC";font-weight:800;font-size:40px;text-transform:uppercase;letter-spacing:.01em}
+  .g .t small{font-size:30px;color:var(--muted);font-weight:700;margin:0 8px}
+  .g .k{font-size:25px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .g .k b{color:#fff}
+  .any{font-size:24px;font-weight:600;color:var(--muted);margin-top:14px}
+  .any b{color:#fff}
+  .cta{margin-top:20px;background:var(--green);color:var(--green-ink);border-radius:20px;padding:18px 30px;display:flex;justify-content:space-between;align-items:center}
+  .cta .a{font-family:"BC";font-weight:800;font-size:44px;text-transform:uppercase;line-height:1}
+  .cta .u{font-weight:700;font-size:23px;margin-top:6px}
+  .cta .arr{font-family:"BC";font-weight:800;font-size:60px}
+  .foot{margin-top:14px;text-align:center;font-size:22px;font-weight:600;color:var(--muted)}
+  /* 2x3 tweaks */
+  .tall .hero{flex-direction:column;align-items:flex-start;gap:44px}
+  .tall .gift{align-self:center;width:250px;height:250px;margin-bottom:20px}
+  .tall h1{font-size:120px}
+  .tall .sub{max-width:none}
+  .tall h1{font-size:96px}.tall .gift{width:200px;height:200px;margin-bottom:0}.tall .hero{gap:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="sbps-logo.png" alt=""><div class="brand">SuperBowl<span>PoolSite</span>.com</div></div>
+  <div class="hero">
+    <div>
+      <div class="pill">Christmas Squares · Countdown</div>
+      <h1>13 days to<br><em>Christmas</em><br>football</h1>
+      <div class="sub">Start your board this weekend. <b>More time on the clock means more squares sold.</b></div>
+    </div>
+    <div class="gift">
+      <div class="n">AJ</div><div></div><div class="n">KM</div><div class="n">TR</div><div></div>
+      <div class="n">LS</div><div class="n">DP</div><div></div><div class="win">$</div><div class="n">JW</div>
+      <div></div><div class="n">MC</div><div class="n">EB</div><div class="n">RH</div><div></div>
+      <div class="n">CO</div><div></div><div class="n">NV</div><div></div><div class="n">GT</div>
+      <div class="n">BK</div><div class="n">SF</div><div></div><div class="n">PL</div><div class="n">AM</div>
+      <span class="rv"></span><span class="rh"></span><span class="bow"><i></i><i></i></span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Christmas football on the board</h2>
+    <div class="day">Christmas Eve, Thu Dec 24</div>
+    <div class="g"><div class="t">Texans<small>at</small>Eagles</div><div class="k"><b>8:15 PM</b> Prime Video</div></div>
+    <div class="day">Christmas Day, Fri Dec 25</div>
+    <div class="g"><div class="t">Packers<small>at</small>Bears</div><div class="k"><b>1:00 PM</b> Netflix</div></div>
+    <div class="g"><div class="t">Bills<small>at</small>Broncos</div><div class="k"><b>4:30 PM</b> Netflix</div></div>
+    <div class="g"><div class="t">Rams<small>at</small>Seahawks</div><div class="k"><b>8:15 PM</b> FOX</div></div>
+    <div class="any">Times ET. <b>Bowl games and any other matchup work too.</b></div>
+  </div>
+  <div class="cta"><div><div class="a">Start your free board</div><div class="u">superbowlpoolsite.com/christmas-squares-fundraiser-online</div></div><div class="arr">&rarr;</div></div>
+  <div class="foot">Free to create and share. We never touch the money.</div>
+</div>
+<script>
+  const p=new URLSearchParams(location.search);const w=+p.get('w')||1080,h=+p.get('h')||1350;
+  document.documentElement.style.setProperty('--w',w+'px');document.documentElement.style.setProperty('--h',h+'px');
+  if(h/w>1.4)document.body.classList.add('tall');
+</script>
+</body>
+</html>

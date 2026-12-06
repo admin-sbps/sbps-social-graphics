@@ -105,3 +105,28 @@ POSTS = [
         fine="Type both schools into Top Team Label and Left Team Label to make a board for any of them.",
         css=LAND_PROGRAM + PIN_PROGRAM)),
 ]
+
+# ---- Week of Dec 6, 2026
+HOME = "SuperBowlPoolSite.com"
+XMAS = "SuperBowlPoolSite.com/christmas-squares-fundraiser-online"
+POSTS += [
+    ("dec07-mnf-cowboys-seahawks", "matchup", ["4x5", "2x3"], dict(
+        theme="paper", eyebrow="Monday Night Football", away="Cowboys", home="Seahawks",
+        facts=["Mon Dec 7", "8:15 PM ET", "ESPN / ABC"],
+        hook="One game, 100 squares, half the pot to your team. Set it up at lunch, share it by kickoff.",
+        url_label=HOME)),
+    ("dec08-holiday-fund", "cta", ["4x5", "2x3"], dict(
+        eyebrow="Holiday fundraiser", title="Your team's<br><em>holiday fund.</em>", cause="to your team or cause",
+        lede="Run a free 100 square board on a December game. Sell squares to family, fans and the office, then split the pot.",
+        url_label=XMAS)),
+    ("dec09-quote-tim-holiday", "quote", ["4x5", "9x16", "2x3"], dict(TIM, eyebrow="Holiday fundraiser season")),
+    ("dec10-tnf-vikings-patriots", "matchup", ["4x5", "16x9", "9x16"], dict(
+        theme="forest", eyebrow="Thursday Night Football", away="Vikings", home="Patriots",
+        facts=["Thu Dec 10", "8:15 PM ET", "Prime Video"],
+        hook="Make tonight's game a team fundraiser. Sell the squares, split the pot, done by Friday.",
+        url_label=HOME, filled=[1, 9, 22, 25, 38, 41, 47, 56, 64, 73, 77, 88, 92, 99])),
+    ("dec12-form-army-navy", "form", ["4x5", "16x9", "9x16"], dict(
+        eyebrow="Army vs Navy · Sat Dec 12", title="America's game.<br><em>Your board.</em>",
+        lede="Create your contest, open Basic Details, and type ARMY and NAVY into Top Team Label and Left Team Label.",
+        contest="Army Navy Squares", top="ARMY", left="NAVY", url_label=HOME)),
+]
