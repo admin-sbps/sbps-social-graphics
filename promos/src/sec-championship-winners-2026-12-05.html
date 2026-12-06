@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:"Barlow";font-weight:500;src:url(../../templates/fonts/Barlow-500.ttf)}
+  @font-face{font-family:"Barlow";font-weight:600;src:url(../../templates/fonts/Barlow-600.ttf)}
+  @font-face{font-family:"Barlow";font-weight:700;src:url(../../templates/fonts/Barlow-700.ttf)}
+  @font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../../templates/fonts/BarlowCondensed-700.ttf)}
+  @font-face{font-family:"Barlow Condensed";font-weight:800;src:url(../../templates/fonts/BarlowCondensed-800.ttf)}
+  :root{--purple:#6366f1;--green:#22c55e;--green-ink:#06210f;--bg:#0c0d1a;--card:#171936;--line:#2a2d5c;--tile:#0f1024;--muted:#b3b6d6;--uga:#ba0c2f;--tex:#bf5700}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:var(--w);height:var(--h);overflow:hidden;background:var(--bg)}
+  body{font-family:"Barlow",sans-serif;color:#fff;position:relative}
+  .glow{position:absolute;inset:0;background:
+    radial-gradient(700px 520px at 18% 6%,rgba(99,102,241,.38),transparent 70%),
+    radial-gradient(700px 600px at 92% 70%,rgba(34,197,94,.16),transparent 70%)}
+  .wrap{position:absolute;inset:0;padding:var(--pt) 64px var(--pb);display:flex;flex-direction:column}
+  .eyebrow{font-family:"Barlow Condensed";font-weight:700;font-size:34px;letter-spacing:.22em;text-transform:uppercase;color:var(--purple)}
+  .eyebrow b{color:var(--green);font-weight:700}
+  h1{font-family:"Barlow Condensed";font-weight:800;font-size:var(--h1);line-height:.9;text-transform:uppercase;margin-top:10px}
+  .rule{height:5px;background:var(--purple);border-radius:3px;margin:26px 0 30px}
+
+  .score{display:flex;gap:18px}
+  .team{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 26px;display:flex;align-items:center;justify-content:space-between}
+  .team .nm{font-family:"Barlow Condensed";font-weight:800;font-size:50px;text-transform:uppercase;line-height:1}
+  .team .tag{font-weight:600;font-size:22px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+  .team .pts{font-family:"Barlow Condensed";font-weight:800;font-size:96px;line-height:1}
+  .team .pts u{text-decoration:none;color:var(--green)}
+  .team.w{border-color:var(--green)}
+
+  .boardrow{flex:1;display:flex;align-items:center;justify-content:center;margin-top:28px}
+  .board{display:grid;grid-template-columns:var(--lab) var(--side) repeat(10,var(--c));grid-template-rows:var(--lab) var(--side) repeat(10,var(--c));gap:5px}
+  .lab-top{grid-column:3 / span 10;grid-row:1;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:800;font-size:30px;letter-spacing:.2em;text-transform:uppercase}
+  .lab-side{grid-column:1;grid-row:3 / span 10;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Barlow Condensed";font-weight:800;font-size:30px;letter-spacing:.2em;text-transform:uppercase}
+  .hd{display:flex;align-items:center;justify-content:center;border-radius:8px;font-family:"Barlow Condensed";font-weight:800;font-size:calc(var(--c) * .55);color:#fff}
+  .hd.t{background:#2b2e66}
+  .hd.s{background:#2b2e66}
+  .hd.hit{background:var(--green);color:var(--green-ink)}
+  .sq{background:var(--tile);border:1.5px solid var(--line);border-radius:6px}
+  .sq.row,.sq.col{background:#1a1d44;border-color:#34388a}
+  .sq.win{background:var(--green);border:none;position:relative;box-shadow:0 0 0 5px rgba(34,197,94,.35),0 0 40px rgba(34,197,94,.7);z-index:2}
+  .sq.win::after{content:"\2605";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--green-ink);font-size:calc(var(--c) * .55)}
+  .corner{border-radius:8px}
+
+  .winner{margin-top:28px;text-align:center;font-family:"Barlow Condensed";font-weight:800;font-size:var(--wl);text-transform:uppercase;line-height:1}
+  .winner span{color:var(--green)}
+  .cta{margin-top:26px;background:var(--green);border-radius:18px;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;color:var(--green-ink)}
+  .cta .ask{font-family:"Barlow Condensed";font-weight:800;font-size:44px;text-transform:uppercase;line-height:1}
+  .cta .url{font-weight:700;font-size:30px}
+  .foot{margin-top:18px;font-size:24px;color:var(--muted);text-align:center}
+
+  /* 4x5 */
+  body.f4x5{--w:1080px;--h:1350px;--pt:56px;--pb:40px;--h1:88px;--c:48px;--side:48px;--lab:34px;--wl:48px}
+  body.f4x5 .score .team{padding:14px 24px}
+  body.f4x5 .team .pts{font-size:84px}
+  body.f4x5 .rule{margin:20px 0 22px}
+  body.f4x5 .boardrow{margin-top:20px}
+  body.f4x5 .winner{margin-top:20px}
+  body.f4x5 .cta{margin-top:20px}
+  /* 9x16: keep clear of top 220 and bottom 300 */
+  body.f9x16{--w:1080px;--h:1920px;--pt:200px;--pb:280px;--h1:104px;--c:58px;--side:58px;--lab:40px;--wl:58px}
+  /* 2x3 */
+  body.f2x3{--w:1000px;--h:1500px;--pt:60px;--pb:48px;--h1:92px;--c:50px;--side:50px;--lab:36px;--wl:52px}
+  body.f2x3 .wrap{padding-left:56px;padding-right:56px}
+  body.f2x3 .cta .ask{font-size:38px}
+</style>
+</head>
+<body class="f4x5">
+<div class="glow"></div>
+<div class="wrap">
+  <div class="eyebrow">Final Score Squares <b>&nbsp;Sat, Dec 5</b></div>
+  <h1>SEC Championship<br>Winners</h1>
+  <div class="rule"></div>
+  <div class="score">
+    <div class="team w"><div><div class="nm">Georgia</div><div class="tag">Final</div></div><div class="pts">3<u>4</u></div></div>
+    <div class="team"><div><div class="nm">Texas</div><div class="tag">Final</div></div><div class="pts">1<u>7</u></div></div>
+  </div>
+  <div class="boardrow"><div class="board" id="board"></div></div>
+  <div class="winner">Winning square: <span>Georgia 4</span>, <span>Texas 7</span></div>
+  <div class="cta"><div class="ask">Raise money with squares</div><div class="url">SuperBowlPoolSite.com</div></div>
+  <div class="foot">Free to create. Your group keeps the money. We never touch it.</div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get("f") || "4x5";
+  document.body.className = "f" + f;
+  const b = document.getElementById("board");
+  const add = (cls, col, row, txt) => { const d = document.createElement("div"); d.className = cls; d.style.gridColumn = col; d.style.gridRow = row; if (txt !== undefined) d.textContent = txt; b.appendChild(d); };
+  const lt = document.createElement("div"); lt.className = "lab-top"; lt.textContent = "Georgia"; b.appendChild(lt);
+  const ls = document.createElement("div"); ls.className = "lab-side"; ls.textContent = "Texas"; b.appendChild(ls);
+  // shuffled header digits, like a real board
+  const topD = [3,8,0,5,4,9,1,6,2,7], side = [6,1,9,3,7,0,5,2,8,4];
+  for (let i = 0; i < 10; i++) {
+    add("hd t" + (topD[i] === 4 ? " hit" : ""), i + 3, 2, topD[i]);
+    add("hd s" + (side[i] === 7 ? " hit" : ""), 2, i + 3, side[i]);
+  }
+  const wc = topD.indexOf(4), wr = side.indexOf(7);
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+    let cls = "sq";
+    if (r === wr && c === wc) cls += " win";
+    else if (r === wr) cls += " row";
+    else if (c === wc) cls += " col";
+    add(cls, c + 3, r + 3);
+  }
+</script>
+</body>
+</html>
