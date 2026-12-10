@@ -71,6 +71,8 @@ html{{font-size:{rem:.3f}px}}
 
 # ---------------------------------------------------------------- quote card
 QUOTE_THEMES = {
+    "navy": dict(bg="#13213f", fg="#f5f0e6", acc="#f59e0b", sub="#b9c3dc", cell="#1d2f57", hit="#f59e0b", lab="#f5f0e6", band="#f5f0e6", bandfg="#13213f"),
+    "crimson": dict(bg="#7a1426", fg="#f8efe2", acc="#fcd34d", sub="#f1c9cf", cell="#8f2034", hit="#22c55e", lab="#f8efe2", band="#f8efe2", bandfg="#7a1426"),
     "forest": dict(bg="#0f3d24", fg="#f5f0e6", mark="#22c55e", sub="#a7d7b8", grid="#22c55e", chip="#22c55e", chipfg="#06210f"),
     "paper": dict(bg="#f5f0e6", fg="#17171f", mark="#6366f1", sub="#6b6878", grid="#6366f1", chip="#6366f1", chipfg="#ffffff"),
     "purple": dict(bg="#4f46e5", fg="#ffffff", mark="#c7d2fe", sub="#dfe3ff", grid="#ffffff", chip="#22c55e", chipfg="#06210f"),
@@ -274,6 +276,8 @@ def cta_card(fmt, d):
 # ------------------------------------------------------------ game night matchup
 MATCH_THEMES = {
     "paper": dict(bg="#f5f0e6", fg="#17171f", acc="#4f46e5", sub="#5b5866", cell="#e6dfd0", hit="#22c55e", lab="#17171f", band="#17171f", bandfg="#f5f0e6"),
+    "navy": dict(bg="#13213f", fg="#f5f0e6", acc="#f59e0b", sub="#b9c3dc", cell="#1d2f57", hit="#f59e0b", lab="#f5f0e6", band="#f5f0e6", bandfg="#13213f"),
+    "crimson": dict(bg="#7a1426", fg="#f8efe2", acc="#fcd34d", sub="#f1c9cf", cell="#8f2034", hit="#22c55e", lab="#f8efe2", band="#f8efe2", bandfg="#7a1426"),
     "forest": dict(bg="#0f3d24", fg="#f5f0e6", acc="#22c55e", sub="#a7d7b8", cell="#18502f", hit="#f59e0b", lab="#f5f0e6", band="#f5f0e6", bandfg="#0f3d24"),
 }
 
@@ -316,7 +320,7 @@ def matchup_card(fmt, d):
     cells = "".join(f'<div class="{"h" if i in hits else ""}"></div>' for i in range(100))
     board = f"""<div class="bwrap"><div class="top">{E(d['home'])}</div><div class="side"><span>{E(d['away'])}</span></div>
 <div class="grid">{cells}</div></div>"""
-    title = f"""<div class="eyebrow">{E(d['eyebrow'])}</div><div class="t">{E(d['away'])}{'' if fmt == '16x9' else '<br>'}<i>at</i>{E(d['home'])}</div>
+    title = f"""<div class="eyebrow">{E(d['eyebrow'])}</div><div class="t">{E(d['away'])}{'' if fmt == '16x9' else '<br>'}<i>{E(d.get('sep', 'at'))}</i>{E(d['home'])}</div>
 <div class="chips">{''.join(f'<span>{E(c)}</span>' for c in d['facts'])}</div>"""
     foot = f"""<div class="foot"><div><div class="url">{E(d.get('url_label', 'SuperBowlPoolSite.com'))}</div>
 <div class="fine">Free to create. We never touch the money.</div></div></div>"""

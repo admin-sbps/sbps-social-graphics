@@ -130,3 +130,98 @@ POSTS += [
         lede="Create your contest, open Basic Details, and type ARMY and NAVY into Top Team Label and Left Team Label.",
         contest="Army Navy Squares", top="ARMY", left="NAVY", url_label=HOME)),
 ]
+
+# ---- Rest of December 2026 (bowls, CFP, NFL prime time, Christmas)
+FUNDR = "SuperBowlPoolSite.com/football-squares-fundraiser"
+CFP_R1 = [("Indiana (9)", "BYU (8)", "Fri 12/18 · 8 PM · ESPN"),
+          ("Iowa (11)", "Tennessee (6)", "Sat 12/19 · Noon · ABC"),
+          ("Boise State (12)", "Texas (5)", "Sat 12/19 · 3:30 PM · TNT"),
+          ("Texas Tech (10)", "Miami (7)", "Sat 12/19 · 7:30 PM · TNT")]
+BIG = ""
+BIGX = """
+.row{flex-direction:column;align-items:flex-start;gap:1.2rem;padding:3.6rem 0}
+.row .m{font-size:6.2rem}.row .n{font-size:3rem;letter-spacing:.14em}
+.f9x16 .row{padding:5rem 0}.f9x16 .row .m{font-size:6.6rem}
+.f2x3 .row{padding:4.4rem 0}.f2x3 .row .m{font-size:6rem}
+.land .row{padding:2.6rem 0}.land .row .m{font-size:4.6rem}.land .row .n{font-size:2.4rem}
+"""
+POSTS += [
+    ("dec13-snf-bills-packers", "matchup", ["4x5", "9x16"], dict(
+        theme="navy", eyebrow="Sunday Night Football", away="Bills", home="Packers",
+        facts=["Sun Dec 13", "8:20 PM ET", "NBC"],
+        hook="Cold night at Lambeau, 100 squares, half the pot to your team.",
+        url_label=HOME, filled=[4, 13, 26, 32, 45, 51, 59, 67, 74, 82, 88, 96])),
+    ("dec14-cfp-first-round", "program", ["4x5", "2x3", "16x9", "9x16"], dict(
+        eyebrow="College Football Playoff · First round", title="Four games.<br>Four boards.", count=4,
+        rows=CFP_R1, url_label=HOME,
+        fine="Times ET. Type both schools into Top Team Label and Left Team Label to make a board for any game.",
+        css=LAND_PROGRAM + PIN_PROGRAM + BIGX)),
+    ("dec15-form-bowl", "form", ["4x5", "2x3", "9x16"], dict(
+        eyebrow="Bowl season", title="Any bowl game.<br><em>Your board.</em>",
+        lede="Create your contest, open Basic Details, and type the two schools into Top Team Label and Left Team Label.",
+        contest="Bowl Game Squares", top="TEXAS", left="BOISE STATE", url_label=HOME)),
+    ("dec16-bowl-fund", "cta", ["4x5", "2x3", "9x16"], dict(
+        eyebrow="Bowl season fundraiser", title="Bowl games<br><em>fund teams.</em>", cause="to your team or cause",
+        lede="Pick one playoff game, make a free 100 square board, and send the link to families, alumni and fans.",
+        url_label=FUNDR)),
+    ("dec17-tnf-49ers-chargers", "matchup", ["4x5", "16x9", "9x16", "2x3"], dict(
+        theme="paper", eyebrow="Thursday Night Football", away="49ers", home="Chargers",
+        facts=["Thu Dec 17", "8:15 PM ET", "Prime Video"],
+        hook="Late kickoff, more time to sell squares. Share the board after practice.",
+        url_label=HOME, filled=[2, 17, 23, 35, 40, 48, 57, 61, 79, 84, 90, 98])),
+    ("dec18-cfp-indiana-byu", "matchup", ["4x5", "16x9", "9x16", "2x3"], dict(
+        theme="navy", eyebrow="College Football Playoff · First round", away="Indiana", home="BYU",
+        facts=["Fri Dec 18", "8 PM ET", "ESPN"],
+        hook="The playoff starts tonight. One board, 100 squares, half the pot to your team.",
+        url_label=HOME, filled=[6, 11, 24, 29, 37, 43, 55, 60, 72, 78, 87, 93])),
+    ("dec19-cfp-saturday", "program", ["4x5", "16x9", "9x16", "2x3"], dict(
+        eyebrow="Saturday, Dec 19 · Times ET", title="Playoff<br>Saturday", count=3,
+        rows=CFP_R1[1:], url_label=HOME,
+        fine="Run one board per game, or one board on the game your fans care about most.",
+        css=LAND_PROGRAM + PIN_PROGRAM + BIGX)),
+    ("dec20-snf-lions-vikings", "matchup", ["4x5", "9x16"], dict(
+        theme="forest", eyebrow="Sunday Night Football", away="Lions", home="Vikings",
+        facts=["Sun Dec 20", "8:20 PM ET", "NBC"],
+        hook="Division rivals on a Sunday night. Fill the board before kickoff.",
+        url_label=HOME, filled=[8, 15, 21, 34, 39, 50, 56, 66, 71, 83, 91, 97])),
+    ("dec21-mnf-patriots-chiefs", "matchup", ["4x5", "16x9", "2x3"], dict(
+        theme="paper", eyebrow="Monday Night Football", away="Patriots", home="Chiefs",
+        facts=["Mon Dec 21", "8:15 PM ET", "ESPN / ABC"],
+        hook="One more weeknight board before Christmas. Half the pot to your team.",
+        url_label=HOME, filled=[3, 12, 28, 33, 44, 47, 54, 69, 75, 81, 86, 95])),
+    ("dec22-christmas-3-days", "cta", ["4x5", "2x3", "9x16"], dict(
+        eyebrow="Christmas football", title="Three days<br><em>to sell squares.</em>", cause="to your team or cause",
+        lede="Christmas Eve: Texans at Eagles. Christmas Day: Packers at Bears, Bills at Broncos, Rams at Seahawks.",
+        url_label=XMAS)),
+    ("dec24-tnf-texans-eagles", "matchup", ["4x5", "16x9", "9x16", "2x3"], dict(
+        theme="crimson", eyebrow="Christmas Eve football", away="Texans", home="Eagles",
+        facts=["Thu Dec 24", "8:15 PM ET", "Prime Video"],
+        hook="The family is already in one room. Put a board on the table.",
+        url_label=XMAS, filled=[5, 14, 22, 36, 41, 49, 58, 63, 77, 80, 89, 99])),
+    ("dec25-christmas-day", "program", ["4x5", "16x9", "9x16", "2x3"], dict(
+        eyebrow="Christmas Day · Times ET", title="Merry<br>Christmas", count=3,
+        rows=[("Packers", "Bears", "1 PM · Netflix"), ("Bills", "Broncos", "4:30 PM · Netflix"),
+              ("Rams", "Seahawks", "8:15 PM · FOX")], url_label=XMAS,
+        fine="Three games, three boards. Half of every pot to the winner, half to your cause.",
+        css=LAND_PROGRAM + PIN_PROGRAM + BIGX)),
+    ("dec27-snf-jaguars-cowboys", "matchup", ["4x5", "9x16", "16x9"], dict(
+        theme="navy", eyebrow="Sunday Night Football", away="Jaguars", home="Cowboys",
+        facts=["Sun Dec 27", "8:20 PM ET", "NBC"],
+        hook="The holiday break board. Everyone is home, everyone is watching.",
+        url_label=HOME, filled=[1, 18, 25, 30, 42, 53, 57, 64, 76, 85, 92, 94])),
+    ("dec28-mnf-giants-lions", "matchup", ["4x5", "2x3"], dict(
+        theme="forest", eyebrow="Monday Night Football", away="Giants", home="Lions",
+        facts=["Mon Dec 28", "8:15 PM ET", "ESPN"],
+        hook="Last Monday board of the year. Half the pot to your team.",
+        url_label=HOME, filled=[7, 10, 26, 31, 38, 46, 59, 62, 73, 84, 88, 96])),
+    ("dec29-quarterfinals", "program", ["4x5", "16x9", "9x16", "2x3"], dict(
+        eyebrow="College Football Playoff · Quarterfinals", title="New Year's<br>playoff", count=4,
+        rows=[("Utah (2)", "10/7 winner", "Fiesta · Wed 12/30"), ("Notre Dame (3)", "6/11 winner", "Cotton · Fri 1/1"),
+              ("Georgia (1)", "8/9 winner", "Peach · Fri 1/1"), ("Wake Forest (4)", "5/12 winner", "Rose · Fri 1/1")],
+        url_label=HOME, fine="Four quarterfinals, four boards. Type both schools into the team labels.",
+        css=LAND_PROGRAM + PIN_PROGRAM + BIGX)),
+    ("dec31-new-year", "cta", ["4x5", "2x3", "9x16", "16x9"], dict(
+        eyebrow="New Year's Day", title="Start 2027<br><em>with a board.</em>", cause="to your team or cause",
+        lede="Three playoff quarterfinals on New Year's Day. Make a free board tonight and share it before the ball drops.",
+        url_label=HOME)),
+]
