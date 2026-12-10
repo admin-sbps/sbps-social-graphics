@@ -120,7 +120,7 @@ POSTS += [
         lede="Run a free 100 square board on a December game. Sell squares to family, fans and the office, then split the pot.",
         url_label=XMAS)),
     ("dec09-quote-tim-holiday", "quote", ["4x5", "9x16", "2x3"], dict(TIM, eyebrow="Holiday fundraiser season")),
-    ("dec10-tnf-vikings-patriots", "matchup", ["4x5", "16x9", "9x16"], dict(
+    ("dec10-tnf-vikings-patriots", "matchup", ["4x5", "16x9", "9x16", "2x3"], dict(
         theme="forest", eyebrow="Thursday Night Football", away="Vikings", home="Patriots",
         facts=["Thu Dec 10", "8:15 PM ET", "Prime Video"],
         hook="Make tonight's game a team fundraiser. Sell the squares, split the pot, done by Friday.",
